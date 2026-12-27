@@ -170,7 +170,17 @@
     if (b.dataset.u) now.u = b.dataset.u; else now.t = b.dataset.t;
     show();
   });
-  show();
+    show();
+  // When the page changes width, reload the video so it fills its box again (not while it is being watched).
+  let width = innerWidth, timer;
+  addEventListener('resize', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const f = lab.querySelector('.session:not([hidden]) iframe');
+      if (innerWidth !== width && document.activeElement !== f) f.src = f.src;
+      width = innerWidth;
+    }, 400);
+  });
 }
 </script>
 </body>
