@@ -3,18 +3,40 @@
 <head>
 <meta charset="utf-8">
 <title>Drawing the app before we build it</title>
-<meta name="claude:search" content="A blog post showing hand-drawn design work for a bus app: two six-panel storyboards and three sheets of eight phone screen sketches, with notes on what each explains.">
-<meta name="description" content="A blog post showing hand-drawn design work for a bus app: two six-panel storyboards and three sheets of eight phone screen sketches, with notes on what each explains.">
+<meta name="claude:search" content="A blog post, coming soon, on the design of a bus app: storyboards, sketches and wireframes from a student group.">
+<meta name="description" content="A blog post, coming soon, on the design of a bus app: storyboards, sketches and wireframes from a student group.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <header class="top lime"><div class="wrap">
   <a class="logo" href="index.html">UTM Bus Connect</a>
   <nav><a href="index.html#posts">Posts</a><a href="index.html#team">Team</a></nav>
 </div></header>
-<section class="head lime"><div class="wrap"><p class="meta">Project 3: Conceptual and physical design</p><h1>Drawing the app before we build it</h1><p>We know what goes wrong. Now we are working out what the app should look like, starting with pen and paper.</p></div></section>
+<section class="head lime"><div class="wrap with-people"><div><p class="meta">Project 3: Conceptual and physical design</p><h1>Drawing the app before we build it</h1><p>We know what goes wrong. Now we are working out what the app should look like, starting with pen and paper.</p></div>
+<svg class="people blueprint" viewBox="0 0 520 400" role="img" aria-label="A phone screen drawn as a see-through blueprint: the From and To fields, the map and the trip line are sketched on separate layers, then drop into the phone one by one">
+<defs><g id="plane"><path d="M0 0h150v250H0z" stroke="#0b7a4b" stroke-width="1.5" stroke-dasharray="5 5"/><path d="M-4-4h8v8h-8zM146-4h8v8h-8zM146 246h8v8h-8zM-4 246h8v8h-8z" stroke="#0b7a4b" stroke-width="1.5"/></g></defs>
+<g fill="none" stroke="#12352a" stroke-width="2.5">
+<!-- upright guides the layers slide down -->
+<path class="bp-guide" d="M304 180V30M434 255V105M217.500 380V230M87.500 305V155" stroke="#0b7a4b" stroke-width="1.5" stroke-dasharray="2 6"/>
+<!-- the phone: two outlines joined at the sides -->
+<g style="--d:0s">
+<g transform="matrix(.866 .5 -.866 .5 304 192)"><rect class="bp-line" pathLength="100" width="150" height="250" rx="18" stroke-width="1.5"/></g>
+<path class="bp-line" pathLength="100" d="M96.600 305v12M424.800 255v12"/>
+<g transform="matrix(.866 .5 -.866 .5 304 180)"><path class="bp-line" pathLength="100" d="M42 8v234M75 8v234M108 8v234M8 47h134M8 86h134M8 125h134M8 164h134M8 203h134" stroke="#0b7a4b" stroke-width="1" opacity=".45"/><rect class="bp-line" pathLength="100" width="150" height="250" rx="18" stroke-width="3.5"/><rect class="bp-line" pathLength="100" x="8" y="8" width="134" height="234" rx="11"/></g>
+</g>
+<!-- layer 1: trip line and button -->
+<g class="bp-layer" style="--z:-50px;--d:.9s"><g transform="matrix(.866 .5 -.866 .5 304 180)"><use class="bp-plane" href="#plane"/><path class="bp-line" pathLength="100" d="M30 189h38M82 189h38"/><circle class="bp-line" pathLength="100" cx="23" cy="189" r="7"/><circle class="bp-line" pathLength="100" cx="75" cy="189" r="7"/><circle class="bp-line" pathLength="100" cx="127" cy="189" r="7"/><rect class="bp-line" pathLength="100" x="16" y="207" width="118" height="24" rx="5"/><path class="bp-line" pathLength="100" d="M50 219h50"/></g></g>
+<!-- layer 2: map with a route and a pin -->
+<g class="bp-layer" style="--z:-100px;--d:1.8s"><g transform="matrix(.866 .5 -.866 .5 304 180)"><use class="bp-plane" href="#plane"/><rect class="bp-line" pathLength="100" x="16" y="88" width="118" height="84" rx="5"/><path class="bp-line" pathLength="100" d="M16 116h118M52 88v84M98 88v84" stroke-width="1.200"/><path class="bp-line" pathLength="100" d="M26 160h48v-30h42v-22" stroke-width="4.500"/><circle class="bp-line" pathLength="100" cx="116" cy="102" r="7"/><rect class="bp-line" pathLength="100" x="64" y="138" width="20" height="13" rx="3"/></g></g>
+<!-- layer 3: title, From and To, swap arrows -->
+<g class="bp-layer" style="--z:-150px;--d:2.7s"><g transform="matrix(.866 .5 -.866 .5 304 180)"><use class="bp-plane" href="#plane"/><path class="bp-line" pathLength="100" d="M24 18l-6 6 6 6M34 24h58"/><rect class="bp-line" pathLength="100" x="16" y="38" width="90" height="18" rx="4"/><rect class="bp-line" pathLength="100" x="16" y="62" width="90" height="18" rx="4"/><path class="bp-line" pathLength="100" d="M24 47h34M24 71h52"/><path class="bp-line" pathLength="100" d="M117 74V44l-5 6M127 44v30l5-6"/></g></g>
+</g>
+</svg></div></section>
 <main class="post">
+<section class="gist" aria-label="Coming soon"><h2>Coming soon</h2><p>Our group is still finishing the storyboards, sketches and wireframes. The full post will appear here when they are all ready.</p></section>
+<!-- COMING SOON: the finished parts wait inside this template. To publish, delete the section above, this template tag and its closing tag below. -->
+<template id="full-post">
 <section class="gist" aria-label="The short version"><h2>The short version</h2><ul><li>We drew the app inside two real-life situations: Farah going home and Nuraini going to work.</li><li>Three of us have sketched <strong>eight screens each</strong>. All three drew the trip as a line of stops.</li><li>Still to come: Rahman's storyboard, two more sheets, the group vote and the wireframes.</li></ul></section>
 
 <h2 style="margin-top:0">First, two comics</h2>
@@ -38,6 +60,7 @@
 <h2>What comes next</h2>
 <p>Rahman still needs his storyboard, and two more sketch sheets are on the way from Tagwa and Eyad. Then we will vote on the parts we like, combine them into one design, and turn that into wireframes for all three tasks. They will be added to this post.</p>
 <!-- ADD LATER: wireframes, design justification, interaction metaphors, link to the full report. -->
+</template>
 </main>
 <section class="next dark"><div class="wrap"><a href="project2.html">Before: We asked three people to catch a bus</a></div></section>
 <footer class="dark"><div class="wrap">Group 3 (NOW), SECV2113 Human Computer Interaction, Section 08, Universiti Teknologi Malaysia. Lecturer: Dr. Fazliaty Edora Fadzli.</div></footer>
