@@ -247,11 +247,16 @@ cite { display: block; font: 500 17px/1.5 var(--font-body); margin-top: 14px; }
 .trip li { border-top: 8px solid var(--color-dark); padding: 24px 12px 0 0; position: relative; }
 .trip li:last-child { border-color: transparent; }
 .trip li::before { content: ""; box-sizing: border-box; position: absolute; top: -20px; left: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--color-background); border: 8px solid var(--color-dark); }
+/* wide screens: labels sit left under their stops, and the line runs the full width with the last stop at the right edge */
+@media (min-width: 641px) {
+  .trip { grid-template-columns: 1fr 1fr 32px; }
+  .trip li:last-child { display: flex; flex-direction: column; align-items: flex-end; padding-right: 0; white-space: nowrap; }
+}
 /* the shuttle drives to Centerpoint, then the waiting P211 drives on to Taman U */
 .route { position: relative; padding-top: 40px; }
 .ride { position: absolute; z-index: 1; width: 72px; left: var(--x0); top: var(--y0); pointer-events: none; }
-.shuttle { --x0: 42px; --x1: calc(100% / 3 - 80px); --y0: 0px; --y1: 0px; }
-.p211 { --x0: calc(100% / 3 + 42px); --x1: calc(200% / 3 + 42px); --y0: 0px; --y1: 0px; }
+.shuttle { --x0: 42px; --x1: calc(50% - 96px); --y0: 0px; --y1: 0px; }
+.p211 { --x0: calc(50% + 26px); --x1: calc(100% - 112px); --y0: 0px; --y1: 0px; }
 @media (prefers-reduced-motion: no-preference) {
   .shuttle { animation: ride-first 9s ease-in-out infinite; }
   .p211 { animation: ride-second 9s ease-in-out infinite; }
@@ -299,18 +304,51 @@ footer.dark { border-top: 1px solid var(--color-accent); }
 .gist li + li { margin-top: 8px; }
 .gist p { margin: 14px 0 0; font-size: 20px; line-height: 1.5; }
 /* quick links as a bus route: the bus drives to the stop you point at */
-.post > .jump { --stop: 0; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1040px; margin-bottom: 44px; padding: 64px 34px 24px; background: var(--color-primary); }
-.post > .jump a { display: block; position: relative; border-top: 8px solid var(--color-dark); padding: 24px 12px 8px 0; color: var(--color-on-primary); font: 800 28px/1.05 var(--font-heading); text-decoration: none; }
+.post > .jump { --stop: 0; container-type: inline-size; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1040px; margin-bottom: 44px; padding: 64px 28px 16px; background: var(--color-primary); }
+.post > .jump a { display: block; position: relative; border-top: 8px solid var(--color-dark); padding: 24px 12px 8px 0; text-align: left; color: var(--color-on-primary); font: 800 28px/1.05 var(--font-heading); text-decoration: none; }
+/* wide screens: labels sit left under their stops, and the line fills the box with the last stop at the right edge */
+@media (min-width: 641px) {
+  .post > .jump { grid-template-columns: repeat(3, 1fr) 32px; }
+  .post > .jump a:last-of-type { display: flex; flex-direction: column; align-items: flex-end; padding-right: 0; border-color: transparent; white-space: nowrap; }
+}
 .jump a::before { content: ""; box-sizing: border-box; position: absolute; top: -20px; left: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--color-background); border: 8px solid var(--color-dark); }
 .post > .jump a:hover, .post > .jump a:focus-visible { text-decoration: underline; text-decoration-thickness: 3px; }
 .jump a:hover::before, .jump a:focus-visible::before { background: var(--color-dark); }
-.jump svg { position: absolute; width: 72px; top: 24px; left: calc(76px + var(--stop) * (100% - 68px) / 4); pointer-events: none; }
+.jump svg { position: absolute; width: 72px; top: 24px; left: 8px; transform: translateX(calc(var(--stop) * (100cqw - 32px) / 3)); pointer-events: none; } /* centred over each stop */
 .jump:has(a:nth-of-type(2):is(:hover, :focus-visible)) { --stop: 1; }
 .jump:has(a:nth-of-type(3):is(:hover, :focus-visible)) { --stop: 2; }
 .jump:has(a:nth-of-type(4):is(:hover, :focus-visible)) { --stop: 3; }
 @media (prefers-reduced-motion: no-preference) {
-  .jump svg { transition: left .6s cubic-bezier(.4, 0, .2, 1), top .6s cubic-bezier(.4, 0, .2, 1); }
+  /* waits a moment before driving back to the first stop */
+  .jump svg { will-change: transform; transition: transform .9s cubic-bezier(.45, 0, .15, 1) .4s; }
+  .jump:has(a:is(:hover, :focus-visible)) svg { transition-delay: 0s; }
 }
+
+/* the three target users: a smiling, waving face in each circle */
+.riders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 40px; text-align: center; }
+.riders svg { width: 100%; max-width: 220px; border-radius: 50%; overflow: hidden; background: var(--color-primary); margin: 0 auto 18px; }
+.riders p { margin: 8px 0 0; }
+.r-wave { transform-origin: 171px 165px; }
+@media (prefers-reduced-motion: no-preference) {
+  .r-wave { animation: r-wave 9s ease-in-out var(--d, 0s) infinite backwards; }
+}
+/* only smiling at first, then the hand comes up, waves and goes down again */
+@keyframes r-wave {
+  0%, 36%, 88%, 100% { transform: translateY(135px) rotate(0deg); }
+  44%, 56%, 68%, 80% { transform: translateY(0) rotate(-3deg); }
+  50%, 62%, 74% { transform: translateY(0) rotate(9deg); }
+}
+@media (max-width: 640px) {
+  .riders { grid-template-columns: 1fr; gap: 32px; }
+  .riders svg { max-width: 170px; margin-bottom: 14px; }
+}
+
+/* SDG sign (official UN orange) with what the goal means for the project */
+.sdg { display: grid; grid-template-columns: clamp(120px, 22vw, 190px) 1fr; gap: clamp(16px, 3vw, 32px); align-items: center; }
+.goals { display: grid; gap: 28px; }
+.sdg svg { width: 100%; }
+.sdg p { margin: 10px 0 0; }
+@media (max-width: 480px) { .sdg { grid-template-columns: 1fr; } .sdg svg { width: 150px; } }
 
 /* short text between full-width blocks: lines up with their edges */
 .post > .full { max-width: 1040px; }
@@ -379,8 +417,10 @@ details img { margin-top: 8px; }
   .pick span { font-size: 14px; }
   .yt a { display: inline-block; padding: 8px 0; }
   .reqs li { grid-template-columns: 1fr; gap: 8px; }
-  .post > .jump { grid-template-columns: 1fr; padding: 16px; }
-  .post > .jump a { height: 52px; margin-left: 12px; padding: 13px 80px 0 30px; border-top: 0; border-left: 8px solid var(--color-dark); font-size: 25px; }
+  .post > .jump { grid-template-columns: 1fr; margin-inline: calc(-1 * max(16px, 4vw)); padding: 16px max(16px, 4vw); }
+  .post > .jump a { height: 52px; margin-left: 12px; padding: 13px 80px 0 30px; text-align: left; border-top: 0; border-left: 8px solid var(--color-dark); font-size: 25px; }
+  .post > .jump a:first-of-type { border-image: linear-gradient(transparent 50%, var(--color-dark) 50%) 1; }
+  .post > .jump a:last-of-type { border-image: linear-gradient(var(--color-dark) 50%, transparent 50%) 1; }
   .jump a::before { top: 10px; left: -20px; }
-  .jump svg { left: auto; right: 16px; top: calc(22px + var(--stop) * 52px); }
+  .jump svg { left: auto; right: 16px; top: 22px; transform: translateY(calc(var(--stop) * 52px)); }
 }
