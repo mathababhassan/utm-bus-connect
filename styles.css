@@ -136,8 +136,8 @@ nav a:hover, .logo:hover { text-decoration: underline; }
 .entry p { margin: 14px 0; }
 .meta, .hero p.meta { font-size: 16px; font-weight: 600; margin: 0 0 10px; }
 .team { padding-block: clamp(40px, 6vw, 72px); }
-.team ul { list-style: none; padding: 0; margin: 26px 0 0; font: 700 clamp(26px, 3.6vw, 40px)/1.2 var(--font-heading); }
-
+.team h2 { font-size: clamp(48px, 8vw, 88px); color: var(--color-primary); }
+.team ul { list-style: none; padding: 0; margin: 24px 0 0; font: 500 20px/1.8 var(--font-body); }
 /* post */
 .head .wrap { padding-block: clamp(28px, 5vw, 64px); }
 .head .meta { font-size: 18px; margin: 0 0 14px; }
