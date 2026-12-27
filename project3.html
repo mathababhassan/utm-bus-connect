@@ -1,17 +1,44 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<title>Drawing the app before we build it</title>
+<meta name="claude:search" content="A blog post showing hand-drawn design work for a bus app: two six-panel storyboards and three sheets of eight phone screen sketches, with notes on what each explains.">
+<meta name="description" content="A blog post showing hand-drawn design work for a bus app: two six-panel storyboards and three sheets of eight phone screen sketches, with notes on what each explains.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project 3: Conceptual and Physical Design | UTM Bus Connect</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header><div><p class="title">UTM Bus Connect</p><p>One app for the UTM shuttle and the P211</p><nav><a href="index.html">Home</a><a href="project1.html">Project 1</a><a href="project2.html">Project 2</a><a href="project3.html" aria-current="page">Project 3</a></nav></div></header>
-<main>
-<h1>Project 3: Conceptual and Physical Design</h1>
-<h2>Storyboards</h2><p>Farah, a 21-year-old third-year student, has just finished her last class at N29 and has an assignment due. The storyboard shows how she uses UTM Bus Connect to plan her trip home.</p><figure><a href="images/storyboard-task1.png"><img src="images/storyboard-task1.png" alt="Figure 1: Storyboard for Task 1, Plan a Trip (Farah)"></a><figcaption>Figure 1: Storyboard for Task 1, Plan a Trip (Farah)</figcaption></figure><div class="todo">Figure 2: Storyboard for Task 2, Check the Next Bus (Nuraini)</div><div class="todo">Figure 3: Storyboard for Task 3, Track a Bus Live (Rahman)</div><h2>Alternative designs: Crazy 8</h2><p>Each member produced eight quick sketches of possible screens.</p><figure><a href="images/crazy8-mathaba.png"><img src="images/crazy8-mathaba.png" alt="Figure 4: Crazy 8 sketches by Mathaba Hassan Mohamed Hassan"></a><figcaption>Figure 4: Crazy 8 sketches by Mathaba Hassan Mohamed Hassan</figcaption></figure><div class="todo">Figure 5: Crazy 8 sketches by Leena Ataelmanan Elsiddig Awadalla</div><div class="todo">Figure 6: Crazy 8 sketches by Tagwa Bashir Abdulla Kubur</div><div class="todo">Figure 7: Crazy 8 sketches by Moaz Adil Abdugadir Jalal</div><div class="todo">Figure 8: Crazy 8 sketches by Eyad Aimen Elsheikh Khalil</div><div class="todo">Figure 9: Voted design elements and layouts</div><h2>Wireframes</h2><div class="todo">To be added.</div><h2>Design justification</h2><div class="todo">To be added.</div><h2>Interaction metaphors</h2><div class="todo">To be added.</div>
+<header class="top lime"><div class="wrap">
+  <a class="logo" href="index.html">UTM Bus Connect</a>
+  <nav><a href="index.html#posts">Posts</a><a href="index.html#team">Team</a></nav>
+</div></header>
+<section class="head lime"><div class="wrap"><p class="meta">Project 3: Conceptual and physical design</p><h1>Drawing the app before we build it</h1><p>We know what goes wrong. Now we are working out what the app should look like, starting with pen and paper.</p></div></section>
+<main class="post">
+
+<h2 style="margin-top:0">First, two comics</h2>
+<p>A storyboard shows the app inside somebody's day. The first one starts with Farah leaving her last class at N29, with an assignment due tonight. She needs the shuttle to Centerpoint, then the P211 home.</p>
+<figure class="wide sheet"><div class="swipe" tabindex="0"><img src="images/storyboard-task1.jpg" alt="Six-panel storyboard: Farah leaves N29, remembers her assignment, enters her trip, sees both buses, reaches the shuttle and works at home"></div><p class="hint">Swipe sideways to see it all</p><figcaption>Farah plans her trip home.</figcaption></figure>
+<p>The fourth panel matters most. Both buses are on one screen, and it tells her she will make the connection. She can stop calculating and start packing.</p>
+<p>Nuraini has a different problem. The office opens at 8 a.m., and she cannot tell whether her bus has already gone.</p>
+<figure class="wide sheet"><div class="swipe" tabindex="0"><img src="images/storyboard-task2.jpg" alt="Six-panel storyboard: Nuraini gets ready, wonders if her bus has left, sees a live 12 minute wait, finishes breakfast, catches the P211 and reaches her office"></div><p class="hint">Swipe sideways to see it all</p><figcaption>Nuraini checks her next bus.</figcaption></figure>
+<p>What changes her morning is one small word next to the time: live. She trusts it, so she finishes breakfast.</p>
+<!-- ADD PICTURE: storyboard for Rahman (track a bus live). Copy a <figure> block above. -->
+<h2>Then, eight ideas on one sheet</h2>
+<p>Crazy 8 is a sketching exercise: fold a page into eight boxes and draw a different screen in each. The drawings are meant to be rough. It is much easier to throw away a sketch than a finished screen.</p>
+<figure class="wide sheet"><div class="swipe" tabindex="0"><img src="images/crazy8-mathaba.jpg" alt="Eight hand-drawn phone screens: home, plan a trip, your trip, Centerpoint, schedule, where to, arriving buses and live tracking"></div><p class="hint">Swipe sideways to see it all</p><figcaption>Crazy 8 sketches by Mathaba.</figcaption></figure>
+<p>Look at box 3. The trip is drawn as a line with stops on it, like the diagram inside a bus. Box 8 answers the question our visitor had to guess at: one bus, one arrow, and a bell when it is close.</p>
+<figure class="wide sheet"><div class="swipe" tabindex="0"><img src="images/crazy8-leena.jpg" alt="Eight pencil phone screens, including trip details with a warning that there are only 5 minutes to catch the P211"></div><p class="hint">Swipe sideways to see it all</p><figcaption>Crazy 8 sketches by Leena.</figcaption></figure>
+<p>Leena's box 3 puts a warning above the trip: only 5 minutes to catch the P211. Her last box follows the bus along its list of stops as well as on the map.</p>
+<figure class="wide sheet"><div class="swipe" tabindex="0"><img src="images/crazy8-moaz.jpg" alt="Eight phone screens titled home, planned trip, trip details, stop, bus live track, where to, schedule and alert"></div><p class="hint">Swipe sideways to see it all</p><figcaption>Crazy 8 sketches by Moaz.</figcaption></figure>
+<p>Moaz starts planning right on the home screen, and gives the alert a whole screen of its own: "Your bus is close."</p>
+<p>All three sheets draw the trip as a line of stops.</p>
+<!-- ADD PICTURE: Crazy 8 sheets by Tagwa and Eyad, then the voted design. -->
+<h2>What comes next</h2>
+<p>Rahman still needs his storyboard, and two more sketch sheets are on the way from Tagwa and Eyad. Then we will vote on the parts we like, combine them into one design, and turn that into wireframes for all three tasks. They will be added to this post.</p>
+<!-- ADD LATER: wireframes, design justification, interaction metaphors, link to the full report. -->
 </main>
-<footer>SECV2113 Human Computer Interaction, Section 08. Group 3 (NOW).</footer>
+<section class="next dark"><div class="wrap"><a href="project2.html">Before: We asked three people to catch a bus</a></div></section>
+<footer class="dark"><div class="wrap">Group 3 (NOW), SECV2113 Human Computer Interaction, Section 08, Universiti Teknologi Malaysia. Lecturer: Dr. Fazliaty Edora Fadzli.</div></footer>
 </body>
 </html>
