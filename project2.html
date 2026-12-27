@@ -6,7 +6,7 @@
 <meta name="claude:search" content="A blog post on watching three people use bus apps. It compares their waiting times, quotes them, lists the design requirements and introduces three personas.">
 <meta name="description" content="A blog post on watching three people use bus apps. It compares their waiting times, quotes them, lists the design requirements and introduces three personas.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <header class="top lime"><div class="wrap">
@@ -157,6 +157,7 @@
       const on = s.dataset.u === now.u && s.dataset.t === now.t;
       if (!on && !s.hidden) { const f = s.querySelector('iframe'); f.src = f.src; } // stop a playing video
       s.hidden = !on;
+      if (on) { const f = s.querySelector('iframe'), w = f.parentNode.clientWidth; f.style.cssText = `width:${w}px;height:${w * 9 / 16}px`; }
     }
     for (const b of lab.querySelectorAll('button')) {
       const k = b.dataset.u ? 'u' : 't';
@@ -170,17 +171,22 @@
     if (b.dataset.u) now.u = b.dataset.u; else now.t = b.dataset.t;
     show();
   });
-    show();
-  // When the page changes width, reload the video so it fills its box again (not while it is being watched).
-  let width = innerWidth, timer;
-  addEventListener('resize', () => {
+  show();
+  // The player is given one fixed size, then scaled to its box, so it always fills it at any width.
+  const box = f => f.parentNode.clientWidth;
+  const size = f => { f.style.width = box(f) + 'px'; f.style.height = box(f) * 9 / 16 + 'px'; f.style.transform = 'none'; };
+  const fit = f => { f.style.transform = `scale(${box(f) / parseFloat(f.style.width)})`; };
+  let timer;
+  new ResizeObserver(() => {
+    const f = lab.querySelector('.session:not([hidden]) iframe');
+    if (!box(f)) return;
+    if (!f.style.width) return size(f);
+    if (Math.abs(box(f) - parseFloat(f.style.width)) < 1) return;
+    fit(f);
     clearTimeout(timer);
-    timer = setTimeout(() => {
-      const f = lab.querySelector('.session:not([hidden]) iframe');
-      if (innerWidth !== width && document.activeElement !== f) f.src = f.src;
-      width = innerWidth;
-    }, 400);
-  });
+    // Once resizing stops, reload at the new size, unless someone is using the video.
+    timer = setTimeout(() => { if (document.activeElement !== f) { size(f); f.src = f.src; } }, 500);
+  }).observe(lab);
 }
 </script>
 </body>
