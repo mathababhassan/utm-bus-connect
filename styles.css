@@ -487,6 +487,21 @@ details img { margin-top: 8px; }
 .home-screen h3 { font-size: clamp(30px, 3.6vw, 38px); }
 .home-screen ul { padding-left: 1.1em; margin: 0; }
 .home-screen li + li { margin-top: 10px; }
+.home-shot { position: relative; }
+.home-shot svg { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; pointer-events: none; }
+.home-shot svg > * { fill: var(--color-primary); opacity: 0; }
+/* each task lights up in turn, in the list and on the home screen together, on a 12s loop: 4s per task */
+@media (prefers-reduced-motion: no-preference) {
+  .home-screen li { animation: home-task 12s ease-in-out infinite backwards; }
+  .home-shot svg > * { animation: home-spot 12s ease-in-out infinite backwards; }
+  .home-screen li:nth-child(2), .home-shot svg > :nth-child(2) { animation-delay: 4s; }
+  .home-screen li:nth-child(3), .home-shot svg > :nth-child(3) { animation-delay: 8s; }
+}
+@keyframes home-spot { 0%, 34%, 100% { opacity: 0; } 4%, 30% { opacity: .62; } }
+@keyframes home-task {
+  0%, 34%, 100% { background: rgb(200 241 53 / 0); box-shadow: 0 0 0 5px rgb(200 241 53 / 0); }
+  4%, 30% { background: rgb(200 241 53 / .55); box-shadow: 0 0 0 5px rgb(200 241 53 / .55); }
+}
 .metaphors { list-style: none; padding: 0; display: grid; gap: 28px; }
 .metaphors li { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: clamp(20px, 4vw, 44px); align-items: center; }
 .crop { background: var(--color-primary); padding: 20px; }
@@ -507,7 +522,7 @@ details img { margin-top: 8px; }
 @media (max-width: 640px) {
   .sheets, .home-screen, .metaphors li { grid-template-columns: 1fr; }
   .sheets .tall { grid-column: auto; grid-row: auto; }
-  .home-screen img { max-width: 280px; margin-inline: auto; }
+  .home-shot { max-width: 280px; margin-inline: auto; }
   .metaphors li { gap: 16px; }
   .wires .swipe img { width: 760px; }
 }
