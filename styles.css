@@ -428,8 +428,57 @@ details img { margin-top: 8px; }
 /* Project 3: sketches, wireframes and metaphors */
 .post > .task { margin-top: 48px; margin-bottom: 12px; font-size: clamp(30px, 3.6vw, 38px); }
 .task span { background: var(--color-primary); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 .15em; }
-/* design rules under each wireframe flow */
-.rules { background: var(--color-primary); padding: clamp(20px, 4vw, 44px); }
+/* design rules under each wireframe flow: stops on a thin bus line. A bus loops along it and each stop turns lime while it is there.
+   --n is the number of stops, --sx and --sy the distance from one stop to the next */
+.rules { --n: 3; --gap: clamp(24px, 4vw, 40px); --x: 28px; --y: 30px; --sx: calc((100% + var(--gap)) / var(--n)); --sy: 0px; position: relative; grid-template-columns: repeat(var(--n), 1fr); gap: var(--gap); overflow: hidden; }
+.rules.two { --n: 4; grid-template-columns: repeat(4, 1fr); }
+.post > .rules { margin-bottom: clamp(72px, 8vw, 104px); }
+.rules > div { position: relative; padding-top: 98px; }
+.rules .rule-no { position: absolute; top: 0; left: 0; margin: 0; font: 800 22px/1.1 var(--font-heading); white-space: nowrap; }
+.rule-bus { position: absolute; width: 72px; left: var(--x); top: var(--y); pointer-events: none; }
+.rules > div::before { content: ""; position: absolute; top: 70px; left: 0; width: calc(100% + 40px); height: 4px; background: var(--color-dark); }
+.rules > div::after { content: ""; position: absolute; top: 61px; left: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--color-background); border: 5px solid var(--color-dark); }
+.rules > div:first-of-type::after { background: var(--color-primary); }
+@media (prefers-reduced-motion: no-preference) {
+  .rule-bus { animation: rule-bus-3 12s ease-in-out infinite; }
+  .rules > div::after { animation: rule-stop-3 12s linear infinite backwards; }
+  .two > .rule-bus { animation: rule-bus-4 15s ease-in-out infinite; }
+  .rules.two > div::after { animation: rule-stop-4 15s linear infinite backwards; }
+  /* each stop lights up when the bus gets there */
+  .rules > div:nth-of-type(2)::after { animation-delay: 3.36s; }
+  .rules > div:nth-of-type(3)::after { animation-delay: 6.72s; }
+  .rules.two > div:nth-of-type(2)::after { animation-delay: 3.3s; }
+  .rules.two > div:nth-of-type(3)::after { animation-delay: 6.6s; }
+  .rules.two > div:nth-of-type(4)::after { animation-delay: 9.9s; }
+}
+@keyframes rule-bus-3 {
+  0% { left: calc(var(--x) - var(--sx)); top: calc(var(--y) - var(--sy)); }
+  10%, 26% { left: var(--x); top: var(--y); }
+  38%, 54% { left: calc(var(--x) + var(--sx)); top: calc(var(--y) + var(--sy)); }
+  66%, 82% { left: calc(var(--x) + var(--sx) * 2); top: calc(var(--y) + var(--sy) * 2); }
+  94%, 100% { left: calc(var(--x) + var(--sx) * 3); top: calc(var(--y) + var(--sy) * 3); }
+}
+@keyframes rule-bus-4 {
+  0% { left: calc(var(--x) - var(--sx)); top: calc(var(--y) - var(--sy)); }
+  8%, 20% { left: var(--x); top: var(--y); }
+  30%, 42% { left: calc(var(--x) + var(--sx)); top: calc(var(--y) + var(--sy)); }
+  52%, 64% { left: calc(var(--x) + var(--sx) * 2); top: calc(var(--y) + var(--sy) * 2); }
+  74%, 86% { left: calc(var(--x) + var(--sx) * 3); top: calc(var(--y) + var(--sy) * 3); }
+  96%, 100% { left: calc(var(--x) + var(--sx) * 4); top: calc(var(--y) + var(--sy) * 4); }
+}
+@keyframes rule-stop-3 { 0%, 7% { background: var(--color-background); } 9%, 28% { background: var(--color-primary); } 31%, 100% { background: var(--color-background); } }
+@keyframes rule-stop-4 { 0%, 5.5% { background: var(--color-background); } 7%, 22% { background: var(--color-primary); } 25%, 100% { background: var(--color-background); } }
+/* tablets and phones: the line runs down, with equal rows so the bus meets every stop */
+@media (max-width: 900px) {
+  .rules { --x: calc(100% - 72px); --y: 0px; --sx: 0px; --sy: calc(100% / var(--n)); }
+  .rules, .rules.two { grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 0; }
+  .rules > div { padding: 0 84px 30px 38px; }
+  .rules .rule-no { position: static; margin-bottom: 6px; }
+  .rules > div:last-of-type { padding-bottom: 0; }
+  .rules > div::before { top: 11px; left: 9px; width: 4px; height: 100%; }
+  .rules > div:last-of-type::before { display: none; }
+  .rules > div::after { top: 2px; }
+}
 .sheets { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
 .sheets img { width: 100%; }
 .sheets .tall { grid-column: 2; grid-row: 1 / span 2; }
