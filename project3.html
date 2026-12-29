@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>Drawing the app before we build it</title>
-<meta name="claude:search" content="A blog post, coming soon, on the design of a bus app: storyboards, sketches and wireframes from a student group.">
-<meta name="description" content="A blog post, coming soon, on the design of a bus app: storyboards, sketches and wireframes from a student group.">
+<meta name="claude:search" content="A blog post on designing a bus app: three storyboards, five Crazy 8 sheets, a group vote, wireframes for three tasks and five interaction metaphors.">
+<meta name="description" content="A blog post on designing a bus app: three storyboards, five Crazy 8 sheets, a group vote, wireframes for three tasks and five interaction metaphors.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <header class="top lime"><div class="wrap">
   <a class="logo" href="index.html">UTM Bus Connect</a>
   <nav><a href="index.html#posts">Posts</a><a href="index.html#team">Team</a></nav>
 </div></header>
-<section class="head lime"><div class="wrap with-people"><div><p class="meta">Project 3: Conceptual and physical design</p><h1>Drawing the app before we build it</h1><p>We know what goes wrong. Now we are working out what the app should look like, starting with pen and paper.</p></div>
+<section class="head lime"><div class="wrap with-people"><div><p class="meta">Project 3: Conceptual and physical design</p><h1>Drawing the app before we build it</h1><p>We knew what goes wrong on the way to the bus. So we drew the fix three times: first as comics, then as rough sketches, then as screens you can follow from tap to tap.</p></div>
 <svg class="people blueprint" viewBox="0 0 520 400" role="img" aria-label="A phone screen drawn as a see-through blueprint: the From and To fields, the map and the trip line are sketched on separate layers, then drop into the phone one by one">
 <defs><g id="plane"><path d="M0 0h150v250H0z" stroke="#0b7a4b" stroke-width="1.5" stroke-dasharray="5 5"/><path d="M-4-4h8v8h-8zM146-4h8v8h-8zM146 246h8v8h-8zM-4 246h8v8h-8z" stroke="#0b7a4b" stroke-width="1.5"/></g></defs>
 <g fill="none" stroke="#12352a" stroke-width="2.5">
@@ -34,33 +34,67 @@
 </g>
 </svg></div></section>
 <main class="post">
-<section class="gist" aria-label="Coming soon"><h2>Coming soon</h2><p>Our group is still finishing the storyboards, sketches and wireframes. The full post will appear here when they are all ready.</p></section>
-<!-- COMING SOON: the finished parts wait inside this template. To publish, delete the section above, this template tag and its closing tag below. -->
-<template id="full-post">
-<section class="gist" aria-label="The short version"><h2>The short version</h2><ul><li>We drew the app inside two real-life situations: Farah going home and Nuraini going to work.</li><li>Three of us have sketched <strong>eight screens each</strong>. All three drew the trip as a line of stops.</li><li>Still to come: Rahman's storyboard, two more sheets, the group vote and the wireframes.</li></ul></section>
+<section class="gist" aria-label="The short version"><h2>The short version</h2><ul><li>Three storyboards put the app into a real day: Farah going home, Nuraini going to work and Rahman delivering a document.</li><li>All five of us sketched <strong>eight screens each</strong>, then voted box by box on what to keep.</li><li>The wireframes cover all three tasks. They follow Shneiderman's <strong>eight golden rules</strong> and two Gestalt principles, and answer all <strong>13 requirements</strong> from Project 2.</li><li>Five metaphors, such as a departure board and a bell, make the app feel familiar on the first try.</li></ul></section>
+<p class="jump"><a href="#storyboards">Storyboards</a><a href="#sketches">Sketches</a><a href="#wireframes">Wireframes</a><a href="#metaphors">Metaphors</a><svg viewBox="0 0 72 40" aria-hidden="true"><path d="M5 2h56q5 0 6 5l4 17v8q0 3-3 3H4q-3 0-3-3V6q0-4 4-4z" fill="#0b7a4b"/><path d="M1 23h70v3H1z" fill="#c8f135"/><path d="M7 8h11v10H7zM22 8h11v10H22zM37 8h11v10H37zM52 8h9l3 10H52z" fill="#fff"/><circle cx="17" cy="34" r="6" fill="#0a211a"/><circle cx="54" cy="34" r="6" fill="#0a211a"/><circle cx="17" cy="34" r="2.5" fill="#fff"/><circle cx="54" cy="34" r="2.5" fill="#fff"/></svg></p>
 
-<h2 style="margin-top:0">First, two comics</h2>
-<p>A storyboard shows the app inside somebody's day. The first one starts with Farah leaving her last class at N29, with an assignment due tonight. She needs the shuttle to Centerpoint, then the P211 home.</p>
-<figure class="wide sheet"><div class="swipe" tabindex="0"><img src="images/storyboard-task1.jpg" alt="Six-panel storyboard: Farah leaves N29, remembers her assignment, enters her trip, sees both buses, reaches the shuttle and works at home"></div><p class="hint">Swipe sideways to see it all</p><figcaption>Farah plans her trip home.</figcaption></figure>
-<p>The fourth panel matters most. Both buses are on one screen, and it tells her she will make the connection. She can stop calculating and start packing.</p>
-<p>Nuraini has a different problem. The office opens at 8 a.m., and she cannot tell whether her bus has already gone.</p>
-<figure class="wide sheet"><div class="swipe" tabindex="0"><img src="images/storyboard-task2.jpg" alt="Six-panel storyboard: Nuraini gets ready, wonders if her bus has left, sees a live 12 minute wait, finishes breakfast, catches the P211 and reaches her office"></div><p class="hint">Swipe sideways to see it all</p><figcaption>Nuraini checks her next bus.</figcaption></figure>
-<p>What changes her morning is one small word next to the time: live. She trusts it, so she finishes breakfast.</p>
-<!-- ADD PICTURE: storyboard for Rahman (track a bus live). Copy a <figure> block above. -->
-<h2>Then, eight ideas on one sheet</h2>
-<p>Crazy 8 is a sketching exercise: fold a page into eight boxes and draw a different screen in each. The drawings are meant to be rough. It is much easier to throw away a sketch than a finished screen.</p>
-<figure class="wide sheet"><div class="swipe" tabindex="0"><img src="images/crazy8-mathaba.jpg" alt="Eight hand-drawn phone screens: home, plan a trip, your trip, Centerpoint, schedule, where to, arriving buses and live tracking"></div><p class="hint">Swipe sideways to see it all</p><figcaption>Crazy 8 sketches by Mathaba.</figcaption></figure>
-<p>Look at box 3. The trip is drawn as a line with stops on it, like the diagram inside a bus. Box 8 answers the question our visitor had to guess at: one bus, one arrow, and a bell when it is close.</p>
-<figure class="wide sheet"><div class="swipe" tabindex="0"><img src="images/crazy8-leena.jpg" alt="Eight pencil phone screens, including trip details with a warning that there are only 5 minutes to catch the P211"></div><p class="hint">Swipe sideways to see it all</p><figcaption>Crazy 8 sketches by Leena.</figcaption></figure>
-<p>Leena's box 3 puts a warning above the trip: only 5 minutes to catch the P211. Her last box follows the bus along its list of stops as well as on the map.</p>
-<figure class="wide sheet"><div class="swipe" tabindex="0"><img src="images/crazy8-moaz.jpg" alt="Eight phone screens titled home, planned trip, trip details, stop, bus live track, where to, schedule and alert"></div><p class="hint">Swipe sideways to see it all</p><figcaption>Crazy 8 sketches by Moaz.</figcaption></figure>
-<p>Moaz starts planning right on the home screen, and gives the alert a whole screen of its own: "Your bus is close."</p>
-<p>All three sheets draw the trip as a line of stops.</p>
-<!-- ADD PICTURE: Crazy 8 sheets by Tagwa and Eyad, then the voted design. -->
-<h2>What comes next</h2>
-<p>Rahman still needs his storyboard, and two more sketch sheets are on the way from Tagwa and Eyad. Then we will vote on the parts we like, combine them into one design, and turn that into wireframes for all three tasks. They will be added to this post.</p>
-<!-- ADD LATER: wireframes, design justification, interaction metaphors, link to the full report. -->
-</template>
+<h2 class="full" id="storyboards">First, three comics</h2>
+<p class="full">A storyboard shows the app inside somebody's day. We drew one for each task, using the personas from Project 2.</p>
+<h3 class="full task"><span>Task 1: Farah plans a trip</span></h3>
+<p class="full">Farah has just finished her last class at N29, and an assignment is due. She needs the shuttle to Centerpoint, then the P211 to Taman Universiti. In panel 4, both buses are on one screen, and it tells her she will make the connection.</p>
+<figure class="wide sheet"><div class="swipe" tabindex="0"><img src="images/storyboard-task1.jpg" alt="Six-panel storyboard: Farah leaves N29, remembers her assignment, enters her trip, sees both buses on one screen, reaches the shuttle and works at home"></div><p class="hint">Swipe sideways to see it all</p><figcaption>Plan a trip, with Farah.</figcaption></figure>
+
+<h3 class="full task"><span>Task 2: Nuraini checks the next bus</span></h3>
+<p class="full">Nuraini has to be at the office by 8 a.m. and cannot tell whether her bus has already gone. The app shows a live time of 12 minutes, so she finishes her breakfast before she leaves.</p>
+<figure class="wide sheet"><div class="swipe" tabindex="0"><img src="images/storyboard-task2.jpg" alt="Six-panel storyboard: Nuraini gets ready for work, wonders if her bus has left, checks the app, sees a live 12 minute wait, catches the P211 and reaches her office on time"></div><p class="hint">Swipe sideways to see it all</p><figcaption>Check the next bus, with Nuraini.</figcaption></figure>
+
+<h3 class="full task"><span>Task 3: Rahman tracks a bus</span></h3>
+<p class="full">Rahman is new to the campus and has to deliver his son's document before noon. He picks Registration Hall, follows the shuttle on the map, and an alert tells him when to board.</p>
+<figure class="wide sheet"><div class="swipe" tabindex="0"><img src="images/storyboard-task3.jpg" alt="Six-panel storyboard: Rahman wonders which bus goes to the hall, selects Registration Hall, picks the shuttle due in six minutes, tracks it on a live map, gets an alert and hands over the document before noon"></div><p class="hint">Swipe sideways to see it all</p><figcaption>Track a bus live, with Rahman.</figcaption></figure>
+
+
+<h2 class="full" id="sketches">Then, quick sketches from all five of us</h2>
+<p class="full">In Crazy 8, you divide a page into eight boxes and sketch one idea in each, in about eight minutes. We each did a sheet, then compared them and voted on the screens we liked best. Select a sheet to see it full size.</p>
+<div class="wide sheets">
+<figure><a href="images/crazy8-mathaba.jpg"><img src="images/crazy8-mathaba.jpg" alt="Eight sketched phone screens: home, plan a trip, your trip, Centerpoint, schedule, where to, arriving buses and tracking a shuttle"></a><figcaption><b>Mathaba.</b> The trip is drawn as a line of stops, and a note says whether you can catch the bus.</figcaption></figure>
+<figure><a href="images/crazy8-leena.jpg"><img src="images/crazy8-leena.jpg" alt="Eight sketched phone screens, including a stop search and a live map of the P211 to Larkin with its list of stops"></a><figcaption><b>Leena.</b> You can search for a stop, then follow the P211 to Larkin on a live map, with a list of stops showing how long until it arrives.</figcaption></figure>
+<figure class="tall"><a href="images/crazy8-tagwa.jpg"><img src="images/crazy8-tagwa.jpg" alt="Eight sketched phone screens: home, plan a trip, my trip, nearby stops, next bus, track a bus, live map and arrival alert"></a><figcaption><b>Tagwa.</b> Only the buses to your destination are listed, and a large bell rings when one is close.</figcaption></figure>
+<figure><a href="images/crazy8-moaz.jpg"><img src="images/crazy8-moaz.jpg" alt="Eight sketched phone screens: home, planned trip, trip details, stop, live tracking, where to, schedule and alert"></a><figcaption><b>Moaz.</b> Planning starts on the home screen, with the next bus nearby just under it.</figcaption></figure>
+<figure><a href="images/crazy8-eyad.jpg"><img src="images/crazy8-eyad.jpg" alt="Eight sketched phone screens: home, plan a trip, trip steps, check buses, next buses, track a bus, buses to a destination and live map"></a><figcaption><b>Eyad.</b> Next buses are a plain list. Tap one to see where it is.</figcaption></figure>
+</div>
+<h3 class="full task">The boxes we voted for</h3>
+<p class="full">We voted box by box, so the result mixes ideas from several sheets. The winning screens were redrawn on one page, and that page became the starting point for the wireframes.</p>
+<figure class="wide sheet"><div class="swipe" tabindex="0"><img src="images/voted-design.jpg" alt="The voted sheet, eight screens redrawn: home, planned trip, your trip, current location, check buses, where to, buses to Larkin Sentral and tracking the P211"></div><p class="hint">Swipe sideways to see it all</p><figcaption>The voted design, redrawn on one sheet.</figcaption></figure>
+
+
+<h2 class="full" id="wireframes">Now you can follow every tap</h2>
+<div class="wide home-screen"><img src="images/wireframe-home.png" alt="Home screen wireframe: From and To fields with a swap button, a Plan button, nearby stops with Bus G arriving in 3 minutes, a Track a bus link and a menu with Home, Next bus and Track"><div><h3>It starts on one home screen</h3><p>In our sessions, people needed three taps before they saw any shuttle information. Here, all three tasks are on the first screen.</p><ul><li><strong>Plan a trip:</strong> the From and To fields. Your starting point is already filled in.</li><li><strong>Check the next bus:</strong> the closest stop, with a live time.</li><li><strong>Track a bus:</strong> one tap, here or in the bottom menu.</li></ul></div></div>
+<h3 class="full task"><span>Task 1: Plan a trip</span></h3>
+<p class="full">Farah chooses Taman Universiti and gets two trips. The early one works. If she picks the late one, the app tells her she will miss the 5:35 P211 and wait 19 minutes, and offers the earlier trip again.</p>
+<figure class="wide sheet wires"><div class="swipe" tabindex="0"><img src="images/wireframe-task1.png" alt="Wireframe flow for planning a trip: home, choose destination, home with the place chosen, suggested trips, trip details that say you can catch the bus, and a missed connection screen with a button to see the earlier trip"></div><p class="hint">Swipe sideways to see it all</p><figcaption>Wireframes for Task 1. The arrows show what Farah taps.</figcaption></figure>
+
+<div class="wide cols rules"><div><h3>Offer simple error handling</h3><p>Plan stays grey until a destination is chosen. Places are picked from a list, so a spelling mistake cannot break the search.</p></div><div><h3>Permit easy reversal of actions</h3><p>There is a back arrow on each step, a swap button for the two places, and a way back to the earlier trip.</p></div><div><h3>Enable frequent users to use shortcuts</h3><p>Planning starts as soon as the app opens, with the starting point and "Leave now" already set.</p></div></div>
+
+<h3 class="full task"><span>Task 2: Check the next bus</span></h3>
+<p class="full">Nuraini taps "See all" and finds her stop, a 3-minute walk away, with a bus in 12. If a stop has no bus in the right direction, the app suggests another one nearby.</p>
+<figure class="wide sheet wires"><div class="swipe" tabindex="0"><img src="images/wireframe-task2.png" alt="Wireframe flow for checking the next bus: home, next buses near you, buses at the Library stop, tracking the P211 live and an alert that it arrives in 2 minutes"></div><p class="hint">Swipe sideways to see it all</p><figcaption>Wireframes for Task 2, from the home screen to the alert.</figcaption></figure>
+
+<div class="wide cols rules"><div><h3>Strive for consistency</h3><p>Every list of buses uses the same three headings: Bus, Going to and Arrives.</p></div><div><h3>Offer informative feedback</h3><p>The app says when a bus has gone: "The 7:02 to Taman Universiti has passed."</p></div><div><h3>Reduce <span style="white-space:nowrap">short-term</span> memory load</h3><p>The walk and the wait are on the same screen, so there is nothing to remember or work out.</p></div></div>
+
+<h3 class="full task"><span>Task 3: Track a bus live</span></h3>
+<p class="full">Rahman does not know the stop names, so he picks a place and the app tells him where to get off. If the live signal is lost, he still gets the scheduled time and a "Try again" button.</p>
+<figure class="wide sheet wires"><div class="swipe" tabindex="0"><img src="images/wireframe-task3.png" alt="Wireframe flow for tracking a bus: where to, buses that go to Registration hall, tracking Bus B live, a screen for no live signal and an alert that it arrives in 2 minutes"></div><p class="hint">Swipe sideways to see it all</p><figcaption>Wireframes for Task 3, including what happens when the signal is lost.</figcaption></figure>
+
+<div class="wide cols two rules"><div><h3>Design dialogue to yield closure</h3><p>"Arrives in 2 min!" ends the wait. Rahman taps OK and gets ready to board.</p></div><div><h3>Support internal locus of control</h3><p>He chooses the place, the bus and whether he wants an alert.</p></div><div><h3>Gestalt: figure and ground</h3><p>His bus is a large label with its name and an arrow. The other bus is a small icon.</p></div><div><h3>Gestalt: continuity</h3><p>One line joins the bus, his stop and the stop where he gets off, in order.</p></div></div>
+
+
+<h2 class="full" id="requirements">Did we keep our promises?</h2>
+<p class="full">Project 2 ended with 13 design requirements. This is where each one went.</p>
+<ol class="wide reqs"><li><b>Keep</b><div><h3>Live map and arrival times</h3><p>The map stays, with the minutes to each stop under it. If the location is lost, the scheduled time takes over.</p></div></li><li><b>Keep</b><div><h3>Nearby Stops</h3><p>The closest stop and its next bus are on the home screen.</p></div></li><li><b>Remove</b><div><h3>Three taps before the shuttle times</h3><p>The home screen shows everything directly.</p></div></li><li><b>Remove</b><div><h3>Destinations hidden behind "view more"</h3><p>Places are listed openly, with a search box for the rest.</p></div></li><li><b>Redesign</b><div><h3>A stop view in place of the shuttle posters</h3><p>Search for a stop to see its buses, their times and the route as a line.</p></div></li><li><b>Redesign</b><div><h3>Arrival times you can trust</h3><p>Each time is marked live or scheduled. When a bus has passed, the next one is shown.</p></div></li><li><b>Redesign</b><div><h3>The chosen bus stands out on the map</h3><p>It gets a bigger label, its name and a direction arrow, so it does not depend on colour.</p></div></li><li><b>Redesign</b><div><h3>Only the buses that go to your destination</h3><p>"Buses that go there" leaves out all the others.</p></div></li><li><b>Add</b><div><h3>One trip planner</h3><p>The shuttle and the P211 appear together as one trip.</p></div></li><li><b>Add</b><div><h3>A transfer check at Centerpoint</h3><p>The app says "You can catch the bus", or warns you before you miss it.</p></div></li><li><b>Add</b><div><h3>The current direction of each bus</h3><p>Every list has a "Going to" column, and the map has an arrow.</p></div></li><li><b>Add</b><div><h3>Both directions, and a nearby stop</h3><p>A stop shows both directions. If yours is missing, the app points to another stop.</p></div></li><li><b>Add</b><div><h3>An alert when the bus is near</h3><p>Tap "Alert me" and stop watching the map.</p></div></li></ol>
+
+<h2 class="full" id="metaphors">Five things you already know how to use</h2>
+<p class="full">An interaction metaphor borrows something familiar, so a new screen needs less explaining. We chose five that passengers already know.</p>
+<ul class="wide metaphors"><li><div class="crop"><img src="images/metaphor-board.png" alt="List of buses with the columns Bus, Going to and Arrives"><svg viewBox="0 0 410 316" aria-hidden="true"><path class="veil" d="M-60-60H470V376H-60zM3 3H407V313H3z"/><path class="ring" d="M3 3H407V313H3z"/></svg></div><div><h3>Departure board</h3><p>Buses are listed like the board at a terminal: where each one is going and when it arrives, nearest first. Nuraini can read when to leave straight from it.</p></div></li><li><div class="crop"><img src="images/metaphor-line.png" alt="Trip drawn as a line from N29 through Centerpoint to Taman Universiti"><svg viewBox="0 0 410 320" aria-hidden="true"><path class="veil" d="M-60-60H470V380H-60zM4 0H108V38H42V145H304V179H42V285H238V320H4z"/><path class="ring" d="M4 0H108V38H42V145H304V179H42V285H238V320H4z"/></svg></div><div><h3>Journey line</h3><p>The trip looks like the route map inside a bus or train. Farah sees both of her buses, and where to change, in one place.</p></div></li><li><div class="crop"><img src="images/metaphor-pin.png" alt="List of places, each with a location pin"><svg viewBox="0 0 410 330" aria-hidden="true"><path class="veil" d="M-60-60H470V390H-60zM9 120a22 22 0 1 0 44 0a22 22 0 1 0 -44 0zM9 178a22 22 0 1 0 44 0a22 22 0 1 0 -44 0zM9 236a22 22 0 1 0 44 0a22 22 0 1 0 -44 0zM9 294a22 22 0 1 0 44 0a22 22 0 1 0 -44 0z"/><path class="ring" d="M9 120a22 22 0 1 0 44 0a22 22 0 1 0 -44 0zM9 178a22 22 0 1 0 44 0a22 22 0 1 0 -44 0zM9 236a22 22 0 1 0 44 0a22 22 0 1 0 -44 0zM9 294a22 22 0 1 0 44 0a22 22 0 1 0 -44 0z"/></svg></div><div><h3>Location pin</h3><p>It marks a place like a pin pushed into a paper map. Rahman can choose where he wants to go without knowing the name of the stop.</p></div></li><li><div class="crop"><img src="images/metaphor-bell.png" alt="Alert with a bell icon that says Arrives in 2 min"><svg viewBox="0 0 425 335" aria-hidden="true"><path class="veil" d="M-60-60H485V395H-60zM21 293a27 27 0 1 0 54 0a27 27 0 1 0 -54 0z"/><path class="ring" d="M21 293a27 27 0 1 0 54 0a27 27 0 1 0 -54 0z"/></svg></div><div><h3>Bell</h3><p>A school bell or doorbell rings when something needs you. Nuraini can keep getting ready and still know when her bus is close.</p></div></li><li><div class="crop"><img src="images/metaphor-map.png" alt="Live map with the bus and a pin labelled You"><svg viewBox="0 0 411 264" aria-hidden="true"><path class="veil" d="M-60-60H471V324H-60zM4 3H408V261H4z"/><path class="ring" d="M4 3H408V261H4z"/></svg></div><div><h3>Map</h3><p>It works like the "You are here" board in a mall. Rahman sees his own stop and the bus moving towards it.</p></div></li></ul>
+<p class="full"><a href="https://docs.google.com/document/d/1n3Na6R08P_MpLHFptogVHaxcSKPNPlMDeMnIPcPKS9E/preview">Read the full report</a></p>
 </main>
 <section class="next dark"><div class="wrap"><a href="project2.html">Before: We asked three people to catch a bus</a></div></section>
 <footer class="dark"><div class="wrap">Group 3 (NOW), SECV2113 Human Computer Interaction, Section 08, Universiti Teknologi Malaysia. Lecturer: Dr. Fazliaty Edora Fadzli.</div></footer>

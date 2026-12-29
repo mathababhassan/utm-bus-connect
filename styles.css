@@ -424,3 +424,41 @@ details img { margin-top: 8px; }
   .jump a::before { top: 10px; left: -20px; }
   .jump svg { left: auto; right: 16px; top: 22px; transform: translateY(calc(var(--stop) * 52px)); }
 }
+
+/* Project 3: sketches, wireframes and metaphors */
+.post > .task { margin-top: 48px; margin-bottom: 12px; font-size: clamp(30px, 3.6vw, 38px); }
+.task span { background: var(--color-primary); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 .15em; }
+/* design rules under each wireframe flow */
+.rules { background: var(--color-primary); padding: clamp(20px, 4vw, 44px); }
+.sheets { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.sheets img { width: 100%; }
+.sheets .tall { grid-column: 2; grid-row: 1 / span 2; }
+.wires img { width: 900px; margin-inline: auto; }
+.home-screen { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.home-screen h3 { font-size: clamp(30px, 3.6vw, 38px); }
+.home-screen ul { padding-left: 1.1em; margin: 0; }
+.home-screen li + li { margin-top: 10px; }
+.metaphors { list-style: none; padding: 0; display: grid; gap: 28px; }
+.metaphors li { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: clamp(20px, 4vw, 44px); align-items: center; }
+.crop { background: var(--color-primary); padding: 20px; }
+.crop img { width: 100%; mix-blend-mode: multiply; }
+.metaphors p { margin: 10px 0 0; }
+/* pointing at a metaphor keeps it lime inside the picture and fades the rest; touch screens show this all the time */
+.crop { position: relative; overflow: hidden; }
+.crop svg { position: absolute; left: 20px; top: 20px; width: calc(100% - 40px); overflow: visible; pointer-events: none; }
+.veil { fill: var(--color-background); fill-rule: evenodd; opacity: .84; }
+.ring { fill: none; stroke: var(--color-dark); stroke-width: 4; stroke-linejoin: round; }
+@media (hover: hover) {
+  .crop svg { opacity: 0; }
+  .metaphors li:hover .crop svg { opacity: 1; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .crop svg { transition: opacity .25s ease-out; }
+}
+@media (max-width: 640px) {
+  .sheets, .home-screen, .metaphors li { grid-template-columns: 1fr; }
+  .sheets .tall { grid-column: auto; grid-row: auto; }
+  .home-screen img { max-width: 280px; margin-inline: auto; }
+  .metaphors li { gap: 16px; }
+  .wires .swipe img { width: 760px; }
+}
